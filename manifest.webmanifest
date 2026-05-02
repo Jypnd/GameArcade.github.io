@@ -1,0 +1,19 @@
+{
+  "name": "Catch the Falling Objects",
+  "short_name": "Catch Game",
+  "description": "Game sederhana menangkap benda jatuh.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f8fb",
+  "theme_color": "#1fa6a0",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

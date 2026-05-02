@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1fa6a0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Catch Game">
+  <title>Catch the Falling Objects</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-stage" aria-labelledby="game-title">
+      <header class="stage-header">
+        <div>
+          <p class="eyebrow">Mini Arcade</p>
+          <h1 id="game-title">Catch the Falling Objects</h1>
+        </div>
+        <div class="controls">
+          <button class="control-btn primary" id="startBtn" type="button">Mulai</button>
+          <button class="control-btn" id="pauseBtn" type="button" disabled>Jeda</button>
+          <button class="control-btn" id="restartBtn" type="button">Ulang</button>
+          <button class="control-btn" id="soundBtn" type="button" aria-pressed="true">Suara On</button>
+          <button class="control-btn" id="shopBtn" type="button">Shop</button>
+          <button class="control-btn" id="achievementsBtn" type="button">Achievement</button>
+          <button class="control-btn" id="feedbackBtn" type="button">Feedback</button>
+        </div>
+      </header>
+
+      <div class="hud" aria-label="Status permainan">
+        <div class="hud-item">
+          <span class="hud-label">Skor</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Nyawa</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Level</span>
+          <strong id="levelValue">1</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Combo</span>
+          <strong id="comboValue">x1.0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Coins</span>
+          <strong id="coinsValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Effects</span>
+          <strong id="effectValue">-</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Terbaik</span>
+          <strong id="bestValue">0</strong>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="600" aria-label="Arena game menangkap benda jatuh"></canvas>
+        <div class="game-overlay is-visible" id="gameOverlay">
+          <div class="overlay-panel">
+            <p class="overlay-kicker" id="overlayKicker">Ready</p>
+            <h2 id="overlayTitle">Tangkap!</h2>
+            <button class="overlay-action" id="overlayAction" type="button">Mulai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-modal" id="shopModal" aria-labelledby="shopTitle" aria-hidden="true">
+      <div class="panel-backdrop" data-shop-close></div>
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Meta Progress</p>
+            <h2 id="shopTitle">Shop</h2>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Tutup shop" data-shop-close>X</button>
+        </div>
+        <p class="panel-meta">Coins saat ini: <strong id="shopCoinsValue">0</strong></p>
+        <div class="shop-grid" id="shopItems"></div>
+        <p class="panel-status" id="shopStatus" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="panel-modal" id="achievementModal" aria-labelledby="achievementTitle" aria-hidden="true">
+      <div class="panel-backdrop" data-achievement-close></div>
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Milestones</p>
+            <h2 id="achievementTitle">Achievement</h2>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Tutup achievement" data-achievement-close>X</button>
+        </div>
+        <div class="achievement-list" id="achievementList"></div>
+      </section>
+    </section>
+
+    <section class="panel-modal" id="feedbackModal" aria-labelledby="feedbackTitle" aria-hidden="true">
+      <div class="panel-backdrop" data-feedback-close></div>
+      <form class="panel-card" id="feedbackForm">
+        <input type="hidden" name="score" id="feedbackScore" value="0">
+        <input type="hidden" name="level" id="feedbackLevel" value="1">
+        <input type="hidden" name="bestScore" id="feedbackBestScore" value="0">
+        <input type="hidden" name="comboPeak" id="feedbackComboPeak" value="0">
+        <input type="hidden" name="coinsTotal" id="feedbackCoinsTotal" value="0">
+
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Player Voice</p>
+            <h2 id="feedbackTitle">Feedback</h2>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Tutup feedback" data-feedback-close>X</button>
+        </div>
+
+        <label class="field">
+          <span>Rating</span>
+          <select name="rating" id="feedbackRating" required>
+            <option value="5">5 - Sangat seru</option>
+            <option value="4">4 - Seru</option>
+            <option value="3">3 - Cukup</option>
+            <option value="2">2 - Perlu diperbaiki</option>
+            <option value="1">1 - Kurang</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Jenis</span>
+          <select name="category" id="feedbackCategory" required>
+            <option value="Gameplay">Gameplay</option>
+            <option value="Visual">Visual & Juiciness</option>
+            <option value="Audio">Audio</option>
+            <option value="Shop">Shop & Achievement</option>
+            <option value="Bug">Bug</option>
+            <option value="Saran">Saran umum</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Masukan</span>
+          <textarea name="message" id="feedbackMessage" rows="5" maxlength="600" required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Nama panggilan</span>
+          <input type="text" name="playerName" id="feedbackName" maxlength="40" autocomplete="nickname">
+        </label>
+
+        <div class="feedback-actions">
+          <button class="control-btn primary" type="submit">Kirim ke Email</button>
+          <button class="control-btn" id="downloadFeedbackBtn" type="button">Download Lokal</button>
+        </div>
+
+        <p class="panel-status" id="feedbackStatus" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

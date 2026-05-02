@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>Catch Game Icon</title>
+  <rect width="512" height="512" rx="96" fill="#f6f8fb"/>
+  <path d="M0 328h512v184H0z" fill="#cde6dc"/>
+  <path d="M72 384h368v58c0 24-20 44-44 44H116c-24 0-44-20-44-44z" fill="#f2635d" stroke="#18202a" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M128 384c18-86 238-86 256 0" fill="none" stroke="#18202a" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="176" cy="134" r="44" fill="#f4b942" stroke="#18202a" stroke-width="16"/>
+  <path d="M194 94c14-27 42-27 58-12" fill="none" stroke="#4f9d69" stroke-width="15" stroke-linecap="round"/>
+  <path d="M332 92l54 54-54 54-54-54z" fill="#1fa6a0" stroke="#18202a" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M309 143l23-24 24 24" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="266" cy="252" r="34" fill="#18202a"/>
+  <path d="M284 226c20-29 48-20 54-2" fill="none" stroke="#18202a" stroke-width="13" stroke-linecap="round"/>
+  <path d="M338 210l26-18m-19 33h31" fill="none" stroke="#f2635d" stroke-width="11" stroke-linecap="round"/>
+</svg>
